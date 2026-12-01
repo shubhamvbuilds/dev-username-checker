@@ -7,6 +7,7 @@ import { localGet, localPut } from './local-cache';
 import { add, renderPlaceholder, renderRow, renderSuggestion, renderXResult } from './render';
 import { getToken, turnstileEnabled } from './turnstile';
 import { parseNdjsonStream } from './stream';
+import { showToday } from './stats';
 import { generateSuggestions } from '../src/shared/suggest';
 import { checkablePlatforms, checkOnX, findSuggestions, PAUSED_MSG, RATE_LIMIT_MSG } from './suggestions';
 
@@ -313,6 +314,9 @@ suggestionList.addEventListener('click', (e) => pickSuggestion(e.target));
 suggestionList.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSuggestion(e.target); }
 });
+
+// Today's visitor count under the search box (hidden until it's worth showing).
+void showToday($('today'), $('today-text'));
 
 // Shareable links: /?name=shubhamv opens with that search already running.
 const fromUrl = new URLSearchParams(location.search).get('name');

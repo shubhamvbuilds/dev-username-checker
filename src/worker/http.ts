@@ -2,7 +2,7 @@ import { PLATFORMS } from '../shared/platforms';
 import type { CheckResult, PlatformId, Status } from '../shared/types';
 import type { CheckDeps } from './env';
 
-export const USER_AGENT = 'dev-username-checker (+https://github.com)';
+export const USER_AGENT = 'onehandle (+https://github.com)';
 
 type Predicate = (res: Response, body: string) => boolean;
 export interface ClassifyOpts {

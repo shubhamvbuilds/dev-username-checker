@@ -122,7 +122,8 @@ describe('/api/check', () => {
     const { lines, f } = await run('name=nowrite&platforms=github', { DB: db } as Env);
     expect(lines[0]).toMatchObject({ status: 'taken', checkedAt: at });
     expect(f).not.toHaveBeenCalled();
-    expect(sqls.filter((s) => /INSERT|UPDATE|DELETE/i.test(s))).toEqual([]);
+    // The daily visitor count writes to `visitors`; the result cache must not be re-written.
+    expect(sqls.filter((s) => /INSERT|UPDATE|DELETE/i.test(s) && !/visitors/i.test(s))).toEqual([]);
   });
 
   describe('blocks (stop on 403/429)', () => {

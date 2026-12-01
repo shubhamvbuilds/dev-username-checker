@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dev Username Checker — one handle, every dev platform</title>
+  <title>OneHandle — one handle, every dev platform</title>
   <meta name="description" content="Check if a username is free on GitHub, DEV, YouTube, Bluesky and 10 more developer platforms, and get close variations that are free everywhere. Free, no signup.">
   <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
@@ -12,9 +12,9 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/" aria-label="Dev Username Checker home">
+    <a class="brand" href="/" aria-label="OneHandle home">
       <span class="mark" aria-hidden="true">@</span>
-      <span class="wordmark">Dev Username Checker</span>
+      <span class="wordmark">OneHandle</span>
     </a>
     <span class="top-meta">Free · no signup</span>
   </header>
@@ -35,6 +35,7 @@
         </button>
       </form>
       <p id="error" class="error" role="alert" hidden></p>
+      <p id="today" class="today" hidden><span class="live-dot" aria-hidden="true"></span><span id="today-text"></span></p>
 
       <details id="platforms" class="platforms">
         <summary id="platforms-summary">Platforms</summary>
@@ -70,7 +71,7 @@
   </main>
 
   <footer class="foot">
-    <span>Dev Username Checker</span>
+    <span>OneHandle</span>
     <span>Results are cached for up to an hour</span>
   </footer>
 

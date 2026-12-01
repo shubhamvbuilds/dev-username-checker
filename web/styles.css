@@ -164,6 +164,19 @@ kbd {
 
 .error { margin: 12px 0 0; color: var(--taken); font-size: 14px; }
 
+/* Today's count: quiet social proof under the search box */
+.today {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.live-dot { width: 6px; height: 6px; border-radius: 3px; background: var(--free); }
+
 /* Platform chips */
 .platforms { margin-top: 16px; }
 .platforms summary {

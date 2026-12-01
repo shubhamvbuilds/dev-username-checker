@@ -7,6 +7,7 @@ import type { Env } from './env';
 import { BLOCKED_REASON } from './http';
 import { trafficLevel } from './traffic';
 import { verifyTurnstile } from './turnstile';
+import { countSearch } from './visitors';
 
 const json = (status: number, error: string) =>
   new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json' } });
@@ -97,6 +98,9 @@ export async function handleCheck(
   if (params.get('suggestion') === '1') {
     const ok = await verifyTurnstile(request.headers.get('cf-turnstile-response'), ip, env, f);
     if (!ok) return json(403, 'Verification failed');
+  } else {
+    // A real search counts its person toward today's visitors; best-effort, never slows the search.
+    ctx.waitUntil(countSearch(request, env, now).catch(() => undefined));
   }
 
   const ids = requestedPlatforms(params.get('platforms'));

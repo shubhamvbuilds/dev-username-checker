@@ -73,7 +73,7 @@ describe('checkers', () => {
         });
         await c.check('alice', { fetch: f as unknown as typeof fetch, env });
         expect(uas.length).toBeGreaterThan(0);
-        for (const ua of uas) expect(ua).toBe('dev-username-checker (+https://github.com)');
+        for (const ua of uas) expect(ua).toBe('onehandle (+https://github.com)');
       });
     });
   }

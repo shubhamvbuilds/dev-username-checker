@@ -49,7 +49,8 @@ describe('shareable link', () => {
     vi.stubGlobal('fetch', f);
     await import('../../web/main');
     expect((document.getElementById('name') as HTMLInputElement).value).toBe('alpha');
-    expect(String((f.mock.calls[0] as unknown[])[0])).toContain('name=alpha');
+    const checks = f.mock.calls.map((c) => String((c as unknown[])[0])).filter((u) => u.startsWith('/api/check'));
+    expect(checks[0]).toContain('name=alpha');
   });
 });
 
@@ -152,7 +153,8 @@ describe('suggestions wiring', () => {
     await import('../../web/main');
     submit('alpha');
     await tick();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    // Only search calls count here; the page also loads /api/stats once.
+    expect(fetchMock.mock.calls.filter((c) => String(c[0]).startsWith('/api/check'))).toHaveLength(1);
     submit('beta');
     await tick();
     const items = document.querySelectorAll('#suggestion-list li');

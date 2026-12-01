@@ -10,6 +10,8 @@ export interface Env {
   TURNSTILE_SECRET?: string;
   BROWSER?: Fetcher;
   PROVE_KEY?: string;
+  /** Secret mixed into the daily visitor fingerprint. */
+  VISITOR_SALT?: string;
   RATE_LIMITER?: RateLimiter;
 }
 

@@ -85,6 +85,6 @@ describe('fetchWithTimeout', () => {
       return new Response('');
     }) as unknown as typeof fetch;
     await fetchWithTimeout(f, 'https://x.test');
-    expect(ua).toBe('dev-username-checker (+https://github.com)');
+    expect(ua).toBe('onehandle (+https://github.com)');
   });
 });

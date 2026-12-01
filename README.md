@@ -1,4 +1,4 @@
-# Dev Username Checker
+# OneHandle
 
 A free web page that checks whether a username is available across developer platforms (GitHub, YouTube, DEV, Bluesky and others) and suggests variations that are free on every platform you selected. It runs as one Cloudflare Worker with static assets, a D1 cache and no accounts.
 
